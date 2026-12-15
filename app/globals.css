@@ -1,0 +1,53 @@
+/* ==========================================================================
+   MUHAMMAD SOHAIL — PORTFOLIO STYLES (entry point)
+
+   Import order = cascade order. Do not reorder without checking the pages.
+
+     tokens/       design tokens (custom properties only, no selectors
+                   except :root and reduced-motion overrides)
+     base/         reset, accessibility
+     layout/       containers and section rhythm
+     components/   reusable UI pieces
+     pages/        page-specific styling
+     responsive/   breakpoint overrides, loaded last (tablet, then mobile)
+
+   Fonts are loaded in app/layout.tsx (<link>), not via CSS @import.
+   ========================================================================== */
+
+@import "../styles/tokens/colors.css";
+@import "../styles/tokens/typography.css";
+@import "../styles/tokens/spacing.css";
+@import "../styles/tokens/effects.css";
+@import "../styles/tokens/motion.css";
+@import "../styles/tokens/breakpoints.css";
+
+@import "../styles/base/reset.css";
+@import "../styles/base/accessibility.css";
+
+@import "../styles/layout/container.css";
+@import "../styles/layout/page-enter.css";
+
+@import "../styles/components/header.css";
+@import "../styles/components/button.css";
+@import "../styles/components/section-heading.css";
+@import "../styles/components/tag.css";
+@import "../styles/components/project-card.css";
+@import "../styles/components/cta-band.css";
+@import "../styles/components/page-hero.css";
+@import "../styles/components/footer.css";
+
+@import "../styles/pages/home.css";
+@import "../styles/pages/hero-3d.css";
+@import "../styles/pages/hero-intro.css";
+@import "../styles/pages/about.css";
+@import "../styles/pages/experience.css";
+@import "../styles/pages/contact.css";
+@import "../styles/pages/case-study.css";
+@import "../styles/pages/phase-3.css";
+@import "../styles/pages/certifications.css";
+
+@import "../styles/components/interactions.css";
+@import "../styles/pages/phase-5.css";
+
+@import "../styles/responsive/tablet.css";
+@import "../styles/responsive/mobile.css";

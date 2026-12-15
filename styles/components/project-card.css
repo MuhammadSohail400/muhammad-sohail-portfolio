@@ -1,0 +1,207 @@
+/* ==========================================================================
+   PROJECT CARD (+ decorative CSS-built project art)
+   Decorative placeholder art (.art-*, .window-*) keeps its own one-off
+   colours on purpose: it is illustration, not part of the token system.
+   Responsive overrides: styles/responsive/{tablet,mobile}.css
+   ========================================================================== */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--space-6);
+}
+
+.project-card {
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  transition: border-color var(--dur-hover) var(--ease-standard); /* lift is handled by Motion whileHover */
+  min-width: 0;
+}
+
+.project-card:hover {
+  border-color: var(--color-accent);
+}
+
+.project-card:last-child {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.project-art {
+  height: 250px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 60% 35%,rgb(var(--rgb-accent) / .25),transparent 45%),linear-gradient(135deg,#121f34,#080d17);
+}
+
+.art-02 {
+  background: radial-gradient(circle at 60% 35%,rgba(14,165,233,.2),transparent 45%),linear-gradient(135deg,#152535,#080d17);
+}
+
+.art-03 {
+  background: radial-gradient(circle at 60% 35%,rgba(139,92,246,.19),transparent 45%),linear-gradient(135deg,#1a1932,#080d17);
+}
+
+.art-top {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-subtle);
+  font: var(--fs-micro) var(--font-mono);
+  letter-spacing: var(--tracking-label);
+}
+
+.art-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.art-status i {
+  width: 5px;
+  height: 5px;
+  background: var(--color-success);
+  border-radius: var(--radius-circle);
+}
+
+.art-index {
+  position: absolute;
+  right: 20px;
+  bottom: 12px;
+  color: #ffffff13;
+  font: 700 68px var(--font-display);
+}
+
+.art-window {
+  width: 65%;
+  height: 175px;
+  position: absolute;
+  left: 17%;
+  top: 55px;
+  background: var(--color-bg-raised);
+  border: 1px solid #456080;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-window);
+  transform: perspective(700px) rotateY(-8deg) rotateX(3deg);
+  overflow: hidden;
+}
+
+.window-bar {
+  height: 23px;
+  background: #17243a;
+  border-bottom: 1px solid var(--color-line-blue);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 9px;
+}
+
+.window-bar i {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-circle);
+  background: var(--color-outline);
+}
+
+.window-bar span {
+  margin-left: 9px;
+  color: var(--color-text-muted);
+  font: 7px var(--font-mono);
+}
+
+.window-content {
+  padding: var(--space-4);
+}
+
+.window-kicker {
+  font: 7px var(--font-mono);
+  letter-spacing: 1.4px;
+  color: var(--color-accent-hover);
+}
+
+.window-title {
+  font: 600 22px/1.1 var(--font-display);
+  margin-top: 6px;
+  color: var(--color-text-strong);
+}
+
+.window-title b {
+  color: var(--color-primary);
+}
+
+.window-lines {
+  display: flex;
+  gap: 5px;
+  margin-top: 11px;
+}
+
+.window-lines i {
+  height: 4px;
+  width: 23%;
+  background: #344a67;
+  border-radius: var(--radius-xs);
+}
+
+.window-blocks {
+  display: flex;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.window-blocks i {
+  height: 28px;
+  flex: 1;
+  background: linear-gradient(135deg,#1d3556,#111d30);
+  border: 1px solid var(--color-line-blue);
+}
+
+.project-info {
+  padding: 25px 27px var(--space-6);
+}
+
+.project-meta {
+  font: var(--fs-micro) var(--font-mono);
+  letter-spacing: var(--tracking-label-sm);
+  color: var(--color-primary);
+  text-transform: uppercase;
+}
+
+.project-info h3 {
+  font: 600 24px var(--font-display);
+  letter-spacing: -.6px;
+  margin: var(--space-2) 0;
+}
+
+.project-info>p {
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-muted);
+  line-height: 1.75;
+  min-height: 68px;
+  margin: 0 0 17px;
+}
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-6);
+  padding-top: 17px;
+  border-top: 1px solid var(--color-line);
+}
+
+.project-actions>div {
+  display: flex;
+  gap: 15px;
+}
+
+.project-actions>div a {
+  color: var(--color-text-subtle);
+}
+
+.project-actions>div a:hover {
+  color: var(--color-primary);
+}

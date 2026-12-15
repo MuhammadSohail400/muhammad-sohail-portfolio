@@ -1,0 +1,57 @@
+/* ==========================================================================
+   BUTTONS & TEXT LINKS
+   Responsive overrides: styles/responsive/{tablet,mobile}.css
+   ========================================================================== */
+
+.button {
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: var(--fs-body-sm);
+  font-weight: 700;
+  transition: var(--transition-button);
+}
+
+.button:hover {
+  transform: translateY(var(--lift-control));
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.button-small {
+  min-height: 40px;
+  padding: 0 15px;
+  font-size: var(--fs-small);
+}
+
+.button-outline {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-line-bright);
+}
+
+.button-outline:hover {
+  background: var(--color-surface);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-primary);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.text-link:hover {
+  color: var(--color-primary-soft);
+}

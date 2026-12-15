@@ -1,0 +1,93 @@
+/* ==========================================================================
+   SITE HEADER & NAVIGATION
+   Responsive overrides: styles/responsive/{tablet,mobile}.css
+   ========================================================================== */
+
+.site-header {
+  height: var(--header-height);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--header-bg);
+  backdrop-filter: blur(var(--blur-header));
+  border-bottom: 1px solid var(--header-border);
+}
+
+.nav-wrap {
+  width: min(var(--container-wide-max), calc(100% - var(--container-inset)));
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-mark {
+  font: 700 25px var(--font-display);
+  letter-spacing: -2px;
+  color: var(--color-text-bright);
+}
+
+.brand-mark span {
+  color: var(--color-accent);
+}
+
+.brand-name {
+  font: 600 var(--fs-body-sm) var(--font-display);
+  line-height: 1.2;
+}
+
+.brand-name small {
+  display: block;
+  margin-top: 5px;
+  color: var(--color-text-dim);
+  font: var(--fs-micro) var(--font-mono);
+  letter-spacing: 1.2px;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.desktop-nav a {
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-sm);
+  transition: var(--transition-color);
+}
+
+.desktop-nav a:hover,
+.desktop-nav a.active {
+  color: var(--color-primary);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.menu-toggle,
+.mobile-nav {
+  display: none;
+}
+
+/* ---- Scroll state (Stitch spec): transparent at the top, glass once scrolled ---- */
+.site-header {
+  transition:
+    background-color var(--dur-hover) var(--ease-standard),
+    border-color var(--dur-hover) var(--ease-standard);
+}
+
+.site-header[data-scrolled="false"]:not([data-menu="open"]) {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+}

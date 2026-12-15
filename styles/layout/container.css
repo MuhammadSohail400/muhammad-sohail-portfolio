@@ -1,0 +1,23 @@
+/* ==========================================================================
+   LAYOUT PRIMITIVES — container, section rhythm
+   Responsive overrides: styles/responsive/{tablet,mobile}.css
+   ========================================================================== */
+
+.container {
+  width: min(var(--container-max), calc(100% - var(--container-inset)));
+  margin-inline: auto;
+}
+
+.section {
+  padding-top: var(--section-pad-y);
+  padding-bottom: var(--section-pad-y);
+}
+
+.section-muted {
+  background: var(--color-bg-section);
+  border-block: 1px solid rgb(var(--rgb-line) / .65);
+}
+
+.page-shell {
+  min-height: 70vh;
+}

@@ -1,0 +1,25 @@
+/* ==========================================================================
+   PAGE ENTRANCE — subtle fade + rise on every route change.
+   Uses motion tokens, so reduced motion zeroes distance and duration.
+   ========================================================================== */
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-enter {
+  animation: page-enter var(--dur-reveal) var(--ease-reveal) both;
+}
+
+/* The homepage hero runs its own intro; skip the generic one there. */
+.page-enter:has(.hero) {
+  animation: none;
+}

@@ -1,0 +1,68 @@
+/* ==========================================================================
+   HERO 3D (Phase 2)
+   The WebGL canvas sits behind the original CSS visual. Until the scene is
+   ready (or if it never loads) nothing changes: the static visual is the
+   fallback. Reduced motion zeroes --dur-slow, so the crossfade becomes instant.
+   Components: components/hero-3d/
+   ========================================================================== */
+
+.hero-visual-canvas {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  /* Narrow columns (tablet/mobile) get a canvas wide enough for the rings, centred on
+     the visual and never wider than the viewport; .hero clips any remainder. */
+  width: min(max(100%, 460px), 100vw);
+  transform: translateX(-50%);
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+
+.hero-visual-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.hero-visual.is-3d .hero-visual-canvas {
+  opacity: 1;
+}
+
+/* Copy always stacks above the visual, so the canvas can never sit over text. */
+.hero-copy {
+  position: relative;
+  z-index: var(--z-raised);
+}
+
+/* The CSS circle (border, gradient, glow) moves to a pseudo-element so it can
+   cross-fade out when the 3D sphere takes over. Sizes and text stay identical. */
+.visual-core {
+  isolation: isolate;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+
+.visual-core::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border: 1px solid rgb(var(--rgb-primary) / .4);
+  border-radius: inherit;
+  background: var(--gradient-core);
+  box-shadow: var(--glow-core);
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+
+.visual-orbit {
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+
+.hero-visual.is-3d .visual-core::before,
+.hero-visual.is-3d .visual-orbit {
+  opacity: 0;
+}

@@ -1,0 +1,61 @@
+/* ==========================================================================
+   SPACING, LAYOUT & SHAPE TOKENS
+   4px base scale. The Stitch gutter / section names are kept as aliases so
+   the reference designs map 1:1 onto code.
+   Responsive layout tokens are overridden at the mobile breakpoint in
+   styles/responsive/mobile.css, so components never repeat media queries
+   just to change container width, gutters or section padding.
+   ========================================================================== */
+
+:root {
+  /* ---- Scale ----------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Stitch aliases */
+  --gutter-xs: var(--space-1);
+  --gutter-sm: var(--space-2);
+  --gutter-md: var(--space-4);
+  --gutter-lg: var(--space-6);
+  --gutter-xl: var(--space-8);
+  --gutter-2xl: var(--space-12);
+  --section-sm: 64px;
+  --section-lg: 96px;
+  --section-xl: 128px;
+
+  /* ---- Layout (desktop defaults; mobile overrides in responsive/) ------ */
+  --container-max: 1160px;
+  --container-wide-max: 1240px;   /* header inner width                      */
+  --container-inset: 64px;        /* total horizontal page margin            */
+  --header-height: 82px;
+  --scroll-offset: 90px;          /* anchor scroll padding below sticky nav  */
+  --section-pad-y: 105px;         /* vertical rhythm of .section             */
+  --case-section-pad-y: 80px;
+
+  /* ---- Radius ---------------------------------------------------------- */
+  --radius-none: 0;               /* cards & panels are square by design     */
+  --radius-field: 3px;            /* inputs                                  */
+  --radius-xs: 4px;
+  --radius-control: 6px;          /* buttons, mock browser window            */
+  --radius-sm: 4px;               /* Stitch: sm                              */
+  --radius: 8px;                  /* Stitch: DEFAULT                         */
+  --radius-md: 12px;              /* Stitch: md                              */
+  --radius-lg: 16px;              /* Stitch: lg                              */
+  --radius-xl: 24px;              /* Stitch: xl                              */
+  --radius-circle: 50%;
+  --radius-full: 9999px;
+
+  /* ---- Layering -------------------------------------------------------- */
+  --z-raised: 1;
+  --z-header: 50;
+  --z-overlay: 100;               /* reserved: modals, 3D canvas controls    */
+  --z-toast: 200;                 /* reserved                                */
+}

@@ -1,0 +1,54 @@
+/* ==========================================================================
+   TYPOGRAPHY TOKENS
+   Families come from the Stitch spec (Red Hat Text / Instrument Sans /
+   Source Code Pro). The size ramp captures the sizes the UI already uses;
+   sizes used only once (individual headings) stay next to their component.
+   ========================================================================== */
+
+:root {
+  /* ---- Families -------------------------------------------------------- */
+  --font-display: "Red Hat Text", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  /* ---- Weights --------------------------------------------------------- */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---- Size ramp (text) ------------------------------------------------ */
+  --fs-nano: 8px;       /* decorative micro labels only                     */
+  --fs-micro: 9px;      /* mono meta labels                                 */
+  --fs-label: 10px;     /* mono labels, tags, eyebrows                      */
+  --fs-caption: 11px;
+  --fs-small: 12px;
+  --fs-body-sm: 13px;
+  --fs-body-md: 14px;
+  --fs-body: 15px;      /* <body> size                                      */
+  --fs-body-lg: 16px;
+  --fs-lead: 18px;
+
+  /* ---- Size ramp (headings / display) ---------------------------------- */
+  --fs-h3: 21px;
+  --fs-h2-case: 34px;
+  --fs-h2: clamp(32px, 4vw, 46px);       /* section headings                */
+  --fs-cta: 42px;                         /* CTA band heading                */
+  --fs-display-hero: clamp(52px, 6.5vw, 82px);
+  --fs-display-page: clamp(46px, 6vw, 72px);
+  --fs-display-case: clamp(42px, 5vw, 62px);
+
+  /* ---- Line heights ---------------------------------------------------- */
+  --lh-body: 1.7;
+  --lh-relaxed: 1.8;
+  --lh-loose: 1.9;
+  --lh-heading: 1.15;
+
+  /* ---- Letter spacing -------------------------------------------------- */
+  --tracking-label: 1px;        /* mono labels                               */
+  --tracking-label-sm: 0.7px;
+  --tracking-label-wide: 2px;   /* hero overline / captions                  */
+  --tracking-heading: -1.8px;   /* section headings                          */
+  --tracking-display-hero: -4px;
+  --tracking-display-page: -3px;
+}

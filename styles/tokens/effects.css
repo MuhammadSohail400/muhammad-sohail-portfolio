@@ -1,0 +1,36 @@
+/* ==========================================================================
+   EFFECT TOKENS — shadows, glows, glass, blur
+   "Used" tokens reproduce the shipped UI exactly. "Reserved" tokens are
+   defined for the next phases (hero, glass cards) and are intentionally
+   NOT referenced by any component yet.
+   ========================================================================== */
+
+:root {
+  /* ---- Used ------------------------------------------------------------ */
+  --shadow-chip: 0 10px 35px rgb(0 0 0 / 0.33);
+  --shadow-window: 0 15px 50px rgb(0 0 0 / 0.53);
+  --shadow-dropdown: 0 18px 30px rgb(0 0 0 / 0.33);
+  --ring-field-focus: 0 0 0 2px rgb(59 130 246 / 0.2);
+  --ring-status-dot: 0 0 0 4px rgb(var(--rgb-success) / 0.12);
+  --glow-core: 0 0 90px rgb(37 99 235 / 0.15), inset 0 0 40px rgb(var(--rgb-accent) / 0.1);
+  --text-glow-monogram: 0 8px 40px rgb(96 165 250 / 0.3);
+  --text-glow-symbol: 0 0 55px rgb(96 165 250 / 0.33);
+
+  --header-bg: rgb(var(--rgb-bg) / 0.78);
+  --header-border: rgb(var(--rgb-line) / 0.7);
+  --blur-header: 18px;
+
+  /* ---- Reserved: electric-blue glows ----------------------------------- */
+  --glow-accent-sm: 0 0 12px rgb(var(--rgb-accent) / 0.35);
+  --glow-accent-md: 0 0 32px rgb(var(--rgb-accent) / 0.28);
+  --glow-accent-lg: 0 0 80px rgb(var(--rgb-accent) / 0.22);
+  --glow-border-accent: 0 0 0 1px rgb(var(--rgb-accent) / 0.55), 0 0 24px rgb(var(--rgb-accent) / 0.2);
+
+  /* ---- Reserved: selective glass --------------------------------------- */
+  --glass-bg: rgb(var(--rgb-surface) / 0.62);
+  --glass-bg-strong: rgb(var(--rgb-surface) / 0.82);
+  --glass-border: rgb(var(--rgb-primary) / 0.14);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --glass-blur: 16px;
+  --glass-shadow: 0 20px 60px rgb(0 0 0 / 0.45);
+}

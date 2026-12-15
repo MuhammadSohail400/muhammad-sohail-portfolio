@@ -1,0 +1,163 @@
+/* ==========================================================================
+   INTERACTION STATES (Phase 1)
+   Hover / press polish for existing elements. Rules:
+   - only transform, opacity and colors are animated (GPU friendly);
+   - hover effects sit inside (hover: hover) so touch screens never get
+     "stuck" hover states;
+   - distances and scales come from motion tokens, which reduced motion zeroes.
+   Reveal, stagger, menu and card-lift motion live in components/motion/.
+   ========================================================================== */
+
+/* ---- Navigation: underline grows from the left --------------------------- */
+.desktop-nav a {
+  position: relative;
+}
+
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-hover) var(--ease-standard);
+}
+
+.desktop-nav a.active::after {
+  transform: scaleX(1);
+}
+
+/* ---- Buttons: pressed feedback -------------------------------------------- */
+.button:active {
+  transform: scale(var(--scale-press));
+}
+
+/* ---- Small transitions that elements were missing ---------------------------- */
+.tag-list span {
+  transition:
+    border-color var(--dur-control) var(--ease-standard),
+    color var(--dur-control) var(--ease-standard);
+}
+
+.social-links a,
+.project-actions>div a,
+.case-next-links a,
+.contact-channel>span {
+  transition:
+    transform var(--dur-control) var(--ease-standard),
+    color var(--dur-control) var(--ease-standard),
+    border-color var(--dur-control) var(--ease-standard),
+    background-color var(--dur-control) var(--ease-standard);
+}
+
+.text-link svg,
+.hero-social a svg,
+.case-next-links a svg {
+  transition: transform var(--dur-control) var(--ease-standard);
+}
+
+.project-art .art-window {
+  transition: transform var(--dur-hover) var(--ease-standard);
+}
+
+/* ---- Hover (pointer devices only) ----------------------------------------------- */
+@media (hover: hover) {
+  .desktop-nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .tag-list span:hover {
+    border-color: var(--color-line-blue-strong);
+    color: var(--color-text-tint);
+  }
+
+  .social-links a:hover,
+  .project-actions>div a:hover {
+    transform: translateY(var(--lift-control));
+  }
+
+  .project-actions .text-link:hover svg,
+  .section-bottom .text-link:hover svg {
+    transform: translateX(3px);
+  }
+
+  .hero-social a:hover svg:last-child,
+  .case-next-links a:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .case-next-links a:hover {
+    border-color: var(--color-accent);
+  }
+
+  .contact-channel:hover>span {
+    background: var(--color-icon-tile);
+  }
+
+  /* Stitch spec: project art zooms 1.03x on card hover */
+  .project-card:hover .art-window {
+    transform:
+      perspective(700px) rotateY(-8deg) rotateX(3deg)
+      scale(var(--scale-image-hover));
+  }
+}
+
+/* ---- Phase 2.1 additions --------------------------------------------------------- */
+
+/* Skill / technology tags: slight lift and tint (pointer devices) */
+.tag-list span {
+  transition:
+    border-color var(--dur-control) var(--ease-standard),
+    color var(--dur-control) var(--ease-standard),
+    background-color var(--dur-control) var(--ease-standard),
+    translate var(--dur-control) var(--ease-standard);
+}
+
+/* Brand and primary nav button */
+.brand {
+  transition: opacity var(--dur-control) var(--ease-standard);
+}
+
+.nav-actions .button {
+  transition:
+    var(--transition-button),
+    box-shadow var(--dur-hover) var(--ease-standard);
+}
+
+/* Project preview: soft sheen sweeps across the art on card hover */
+.project-art {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(var(--rgb-primary) / .07) 50%, transparent 65%);
+  translate: -110% 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .tag-list span:hover {
+    translate: 0 -1px;
+    background-color: var(--color-icon-tile-dim);
+  }
+
+  .brand:hover {
+    opacity: .85;
+  }
+
+  .nav-actions .button:hover {
+    box-shadow: 0 8px 24px -10px rgb(var(--rgb-accent) / .55);
+  }
+
+  .project-card:hover .project-art::after {
+    translate: 110% 0;
+    transition: translate 900ms var(--ease-standard);
+  }
+}

@@ -1,0 +1,91 @@
+/* ==========================================================================
+   ACCESSIBILITY FOUNDATIONS
+   - keyboard focus (Stitch spec: 2px solid primary, 2px offset, :focus-visible)
+   - skip link, visually-hidden utility
+   - touch-target helper
+   - reduced-motion safety net (tokens in tokens/motion.css do the main work)
+   - forced-colors (Windows high contrast) fallbacks
+   ========================================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ---- Skip link: hidden until focused ------------------------------------ */
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-overlay);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font: 700 var(--fs-body-sm) var(--font-display);
+  border-radius: var(--radius-control);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* The skip link moves focus to <main>; no ring needed on the container. */
+main:focus {
+  outline: none;
+}
+
+/* ---- Utilities ------------------------------------------------------------ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Enlarges the tap area of small icon links to >= 32px without moving layout. */
+.hit-area {
+  position: relative;
+}
+
+.hit-area::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+/* ---- Reduced motion ---------------------------------------------------------
+   Duration / distance tokens are already zeroed in tokens/motion.css. This is
+   the catch-all for anything that does not use a token (third-party code,
+   future canvas fallbacks, legacy declarations). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Forced colors (Windows high contrast) ---------------------------------- */
+@media (forced-colors: active) {
+  .button,
+  .button-outline,
+  .menu-toggle,
+  .social-links a {
+    border: 1px solid ButtonText;
+  }
+}

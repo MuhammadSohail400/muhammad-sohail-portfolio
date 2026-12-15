@@ -1,0 +1,44 @@
+/* ==========================================================================
+   SECTION HEADING, EYEBROW, MINI LABEL
+   Responsive overrides: styles/responsive/{tablet,mobile}.css
+   ========================================================================== */
+
+.section-heading {
+  max-width: 680px;
+  margin-bottom: 42px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-primary);
+  font: var(--fs-label) var(--font-mono);
+  letter-spacing: 1.5px;
+}
+
+.eyebrow i {
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent);
+  display: inline-block;
+}
+
+.section-heading h2 {
+  font: 600 clamp(32px,4vw,46px)/1.15 var(--font-display);
+  letter-spacing: -1.8px;
+  margin: var(--space-4) 0 10px;
+}
+
+.section-heading p {
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-md);
+  max-width: 600px;
+  margin: 0;
+}
+
+.mini-label {
+  font: var(--fs-micro) var(--font-mono);
+  letter-spacing: 1.3px;
+  color: var(--color-primary);
+}

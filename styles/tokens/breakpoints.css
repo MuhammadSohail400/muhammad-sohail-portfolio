@@ -1,0 +1,23 @@
+/* ==========================================================================
+   BREAKPOINTS
+   CSS custom properties cannot be used inside @media conditions, so the
+   literal values below are the ONLY allowed breakpoints. The properties
+   exist so JavaScript (matchMedia, canvas quality tiers in later phases)
+   can read the same numbers:  getComputedStyle(root).getPropertyValue(...)
+
+     mobile   : width <= 700px         single column, drawer navigation
+     tablet   : 701px - 900px          compact desktop layout
+     desktop  : width >= 901px         full layout (container tops out 1160px)
+
+   Rules for contributors
+   - Write responsive overrides only in styles/responsive/tablet.css
+     (max-width: 900px) and styles/responsive/mobile.css (max-width: 700px).
+   - Prefer changing a token at the breakpoint over repeating declarations.
+   - `npm run lint:css` fails if any other max-width value appears.
+   ========================================================================== */
+
+:root {
+  --bp-mobile: 700px;
+  --bp-tablet: 900px;
+  --bp-wide: 1240px;
+}

@@ -1,0 +1,142 @@
+/* ==========================================================================
+   ABOUT PAGE
+   Responsive overrides: styles/responsive/{tablet,mobile}.css
+   ========================================================================== */
+
+.education-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 17px;
+  margin-top: 28px;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+}
+
+.education-chip>svg {
+  color: var(--color-primary);
+}
+
+.education-chip b,
+.education-chip small {
+  display: block;
+}
+
+.education-chip b {
+  font: var(--fs-label) var(--font-mono);
+  letter-spacing: .6px;
+}
+
+.education-chip small {
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+}
+
+.story-section {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 80px;
+}
+
+.story-section .section-heading h2 {
+  font-size: 38px;
+}
+
+.story-copy p {
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-md);
+  line-height: 1.95;
+  margin: 0 0 19px;
+}
+
+.story-copy .lead {
+  font-size: var(--fs-lead);
+  color: var(--color-text-tint);
+  line-height: 1.7;
+}
+
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: var(--space-4);
+}
+
+.domain-card {
+  padding: 27px;
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+  min-height: 260px;
+}
+
+.domain-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--color-text-subtle);
+  margin-bottom: 30px;
+}
+
+.domain-card-top span {
+  font: var(--fs-label) var(--font-mono);
+}
+
+.domain-card-top svg {
+  color: var(--color-primary);
+  width: 21px;
+}
+
+.domain-card h3 {
+  font: 600 21px var(--font-display);
+  margin: var(--space-2) 0;
+}
+
+.domain-card>p {
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  margin: 0;
+}
+
+.domain-stack {
+  padding-top: var(--space-4);
+  margin-top: 19px;
+  border-top: 1px solid var(--color-line);
+  font: var(--fs-label) var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+.learning-list {
+  border-top: 1px solid var(--color-line);
+}
+
+.learning-list>div {
+  display: grid;
+  grid-template-columns: 55px 1fr 110px;
+  gap: 15px;
+  align-items: center;
+  padding: var(--space-6) 10px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.learning-list>div>span {
+  font: var(--fs-small) var(--font-mono);
+  color: var(--color-primary);
+}
+
+.learning-list h3 {
+  font: 600 var(--fs-lead) var(--font-display);
+  margin: 0 0 var(--space-1);
+}
+
+.learning-list p {
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  margin: 0;
+}
+
+.learning-list small {
+  font: var(--fs-micro) var(--font-mono);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-text-subtle);
+  text-align: right;
+}

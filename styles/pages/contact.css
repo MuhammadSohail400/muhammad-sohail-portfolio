@@ -1,0 +1,180 @@
+/* ==========================================================================
+   CONTACT PAGE
+   Responsive overrides: styles/responsive/{tablet,mobile}.css
+   ========================================================================== */
+
+.contact-hero {
+  padding-bottom: 60px;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 70px;
+}
+
+.contact-details h2,
+.form-panel h2 {
+  font: 600 28px var(--font-display);
+  margin: var(--space-2) 0;
+}
+
+.contact-details>p {
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-sm);
+  margin: 0 0 28px;
+}
+
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.contact-channel>span {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--color-icon-tile-dim);
+  color: var(--color-primary);
+}
+
+.contact-channel>span svg {
+  width: 18px;
+}
+
+.contact-channel>div {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-channel small,
+.contact-channel b {
+  display: block;
+}
+
+.contact-channel small {
+  color: var(--color-text-subtle);
+  font: var(--fs-micro) var(--font-mono);
+  letter-spacing: var(--tracking-label);
+}
+
+.contact-channel b {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.contact-channel>svg {
+  width: 16px;
+  color: var(--color-text-subtle);
+}
+
+.location-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  margin-top: 22px;
+}
+
+.form-panel {
+  padding: 30px;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+}
+
+.form-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.form-panel-head h2 {
+  margin-bottom: 0;
+}
+
+.form-index {
+  font: var(--fs-label) var(--font-mono);
+  color: var(--color-text-subtle);
+}
+
+.contact-form {
+  display: grid;
+  gap: 17px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 7px;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: var(--space-3) 13px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-field);
+  background: var(--color-bg-field);
+  color: var(--color-text);
+  outline: 2px solid transparent; /* keeps a visible indicator in forced-colors mode */
+  font-size: var(--fs-small);
+  resize: vertical;
+  transition: var(--transition-field);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--color-accent-hover);
+  box-shadow: var(--ring-field-focus);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--color-text-dim);
+}
+
+.contact-form .button {
+  justify-self: start;
+}
+
+.form-note {
+  font-size: var(--fs-label);
+  color: var(--color-text-subtle);
+  margin: -6px 0 0;
+}
+
+.form-error {
+  color: var(--color-error);
+  font-size: var(--fs-small);
+  margin: 0;
+}
+
+.form-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: var(--space-3);
+  background: var(--color-success-bg);
+  border: 1px solid var(--color-success-line);
+  color: var(--color-success-text);
+  font-size: var(--fs-caption);
+}
+
+.form-success svg {
+  flex: none;
+}

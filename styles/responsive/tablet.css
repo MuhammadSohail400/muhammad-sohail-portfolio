@@ -1,0 +1,57 @@
+/* ==========================================================================
+   TABLET & BELOW  (max-width: 900px)
+   Loaded after every component so overrides keep the original cascade.
+   Breakpoint values are fixed — see styles/tokens/breakpoints.css.
+   ========================================================================== */
+
+@media (max-width: 900px) {
+
+  /* ---- SITE HEADER & NAVIGATION ---- */
+  .desktop-nav {
+    gap: 12px;
+  }
+
+  .desktop-nav a {
+    font-size: var(--fs-caption);
+  }
+
+
+  /* ---- HOME PAGE ---- */
+  .hero-inner {
+    grid-template-columns: 1fr .8fr;
+  }
+
+  .hero-visual {
+    transform: scale(.85);
+  }
+
+  /* Keep the floating chips on the orbit rim so they never cover the text
+     printed inside the core (MS / 2026, coordinates). */
+  .chip-code {
+    top: 24px;
+  }
+
+  .chip-ai {
+    bottom: 24px;
+  }
+
+  .about-preview {
+    gap: var(--space-10);
+  }
+
+
+  /* ---- CONTACT PAGE ---- */
+  .contact-layout {
+    gap: 35px;
+  }
+
+
+  /* ---- CASE STUDY PAGES ---- */
+  .case-hero-grid {
+    gap: 28px;
+  }
+
+  .case-overview {
+    gap: 35px;
+  }
+}

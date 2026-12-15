@@ -1,0 +1,77 @@
+/* ==========================================================================
+   MOTION TOKENS
+   Durations / easings follow the Stitch spec (state-change 150ms, card-hover
+   240ms, scroll-reveal 450ms; "restrained, tactile, no bounce").
+   Phase 1 wires hover, press, reveal and stagger tokens into components.
+   Ambient tokens (float / orbit / pulse) stay RESERVED for later phases.
+   Reduced motion: the block at the bottom zeroes every duration and
+   distance, so any component using these tokens is automatically safe.
+   ========================================================================== */
+
+:root {
+  /* ---- Durations ------------------------------------------------------- */
+  --dur-state: 150ms;             /* Stitch: state-change                    */
+  --dur-control: 200ms;           /* links, buttons, fields                  */
+  --dur-hover: 240ms;             /* Stitch: card-hover                      */
+  --dur-reveal: 450ms;            /* Stitch: scroll-reveal                   */
+  --dur-slow: 700ms;              /* reserved: large transitions             */
+  --dur-intro: 1100ms;            /* reserved: hero entrance                 */
+  --dur-float: 6s;                /* reserved: ambient float loop            */
+  --dur-pulse: 2.4s;              /* reserved: status pulse                  */
+  --dur-orbit: 40s;               /* reserved: slow orbit rotation           */
+
+  /* ---- Easings --------------------------------------------------------- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);      /* Stitch: state/card    */
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);     /* Stitch: scroll-reveal */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-linear: linear;
+
+  /* ---- Distances / scales ---------------------------------------------- */
+  --lift-control: -2px;           /* button hover                            */
+  --lift-card: -4px;              /* project card hover                      */
+  --reveal-distance: 12px;        /* reserved: Stitch reveal translateY      */
+  --scale-image-hover: 1.03;      /* Stitch card image zoom (project art)    */
+  --scale-press: 0.98;            /* button :active feedback                 */
+  --float-distance: 10px;         /* reserved                                */
+
+  /* ---- Sequencing ------------------------------------------------------ */
+  --stagger-step: 60ms;           /* reserved: delay per child               */
+  --stagger-max: 6;               /* reserved: cap on staggered children     */
+
+  /* ---- Composite transitions (used) ------------------------------------ */
+  --transition-color: color var(--dur-control) var(--ease-standard);
+  --transition-button:
+    transform var(--dur-control) var(--ease-standard),
+    background var(--dur-control) var(--ease-standard),
+    border-color var(--dur-control) var(--ease-standard);
+  --transition-card:
+    border-color var(--dur-hover) var(--ease-standard),
+    transform var(--dur-hover) var(--ease-standard);
+  --transition-field:
+    border var(--dur-control) var(--ease-standard),
+    box-shadow var(--dur-control) var(--ease-standard);
+
+  /* ---- JS / canvas hook (1 = motion allowed, 0 = reduced) -------------- */
+  --motion-allowed: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-state: 0.01ms;
+    --dur-control: 0.01ms;
+    --dur-hover: 0.01ms;
+    --dur-reveal: 0.01ms;
+    --dur-slow: 0.01ms;
+    --dur-intro: 0.01ms;
+    --lift-control: 0px;
+    --lift-card: 0px;
+    --reveal-distance: 0px;
+    --float-distance: 0px;
+    --scale-image-hover: 1;
+    --scale-press: 1;
+    --stagger-step: 0ms;
+    --motion-allowed: 0;
+  }
+}

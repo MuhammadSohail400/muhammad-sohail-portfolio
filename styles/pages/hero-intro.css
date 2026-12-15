@@ -1,0 +1,305 @@
+/* ==========================================================================
+   HERO MOTION (Phase 2.1)
+   1. Intro choreography — pure CSS, so the text never waits for JavaScript.
+      Elements opt in with data-intro="rise|clip|pop|fade" and a --intro-delay /
+      --intro-dur pair (see components/hero/intro.ts). Total ≈ 2s on desktop;
+      --intro-scale shortens everything on small screens.
+   2. Atmosphere — glow, dust, drifting grid, cursor spotlight, pointer parallax.
+   3. Text accents, CTA, chips and social links.
+   Only transform-like properties (translate / scale), opacity and clip-path are
+   animated. Individual `translate` / `scale` are used so they never fight the
+   `transform` that hover states and responsive layout use.
+   Reduced motion: every animation below is removed.
+   ========================================================================== */
+
+.hero {
+  --intro-scale: 1;
+}
+
+/* ---- 1. Intro ---------------------------------------------------------------- */
+@keyframes intro-rise {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes intro-pop {
+  from { opacity: 0; scale: 0.94; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes intro-clip {
+  from { opacity: 0; clip-path: inset(-12% 100% -12% -2%); translate: -14px 0; }
+  /* generous end inset: the clip never crops the name's soft glow once revealed */
+  to { opacity: 1; clip-path: inset(-80% -40% -80% -40%); translate: 0 0; }
+}
+
+.hero:not(.hero--played) [data-intro] {
+  animation-duration: calc(var(--intro-dur, 700ms) * var(--intro-scale));
+  animation-delay: calc(var(--intro-delay, 0ms) * var(--intro-scale));
+  animation-timing-function: var(--ease-reveal);
+  animation-fill-mode: both;
+}
+
+.hero:not(.hero--played) [data-intro="rise"] { animation-name: intro-rise; }
+.hero:not(.hero--played) [data-intro="pop"] { animation-name: intro-pop; }
+.hero:not(.hero--played) [data-intro="clip"] { animation-name: intro-clip; }
+
+.hero-line {
+  display: inline-block;
+}
+
+/* description: word by word */
+.hero-word {
+  display: inline-block;
+}
+
+.hero:not(.hero--played) .hero-word {
+  animation: intro-rise calc(520ms * var(--intro-scale)) var(--ease-reveal) both;
+  animation-delay: calc((950ms + var(--i) * 22ms) * var(--intro-scale));
+}
+
+/* ---- 3a. Name accent: slow blue sheen, soft glow, drawn underline ---------------------- */
+@keyframes name-sheen {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@keyframes underline-draw {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+.hero-name {
+  position: relative;
+  display: inline-block;
+  background-image: linear-gradient(100deg, var(--color-primary) 0%, var(--color-accent-hover) 38%, var(--color-primary-vivid) 56%, var(--color-primary) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 22px rgb(var(--rgb-accent) / .22));
+  animation: name-sheen 9s ease-in-out infinite alternate;
+}
+
+.hero-name .accent-dot {
+  -webkit-text-fill-color: var(--color-accent);
+}
+
+.hero-name::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.25em;
+  bottom: -0.04em;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover) 60%, transparent);
+  transform-origin: left center;
+}
+
+.hero:not(.hero--played) .hero-name::after {
+  animation: underline-draw calc(900ms * var(--intro-scale)) var(--ease-reveal) calc(1150ms * var(--intro-scale)) both;
+}
+
+/* ---- 2. Atmosphere ------------------------------------------------------------------- */
+@keyframes glow-breathe {
+  from { opacity: 0.65; scale: 0.96; }
+  to { opacity: 1; scale: 1.06; }
+}
+
+@keyframes dust-rise {
+  from { translate: 0 0; }
+  to { translate: 0 -320px; }
+}
+
+@keyframes grid-drift {
+  from { translate: 0 0; }
+  to { translate: 64px 64px; }
+}
+
+.hero-glow {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  width: 640px;
+  height: 640px;
+  margin-top: -320px;
+  border-radius: var(--radius-circle);
+  background: radial-gradient(circle, rgb(var(--rgb-accent) / .16), transparent 64%);
+  pointer-events: none;
+  animation: glow-breathe 9s ease-in-out infinite alternate;
+}
+
+.hero-dust {
+  position: absolute;
+  inset: 0 0 -320px 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgb(var(--rgb-primary) / .65) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 58% 42%, rgb(var(--rgb-primary) / .45) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 83% 76%, rgb(var(--rgb-primary) / .55) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 34% 88%, rgb(var(--rgb-primary) / .4) 0 1px, transparent 1.6px);
+  background-size: 320px 320px;
+  animation: dust-rise 70s linear infinite;
+}
+
+.hero-dust--far {
+  opacity: 0.32;
+  background-size: 480px 480px;
+  background-position: 90px 140px;
+  animation-duration: 120s;
+}
+
+.hero-grid::before {
+  animation: grid-drift 60s linear infinite;
+}
+
+.hero-spotlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: var(--radius-circle);
+  background: radial-gradient(circle, rgb(var(--rgb-accent) / .13), transparent 62%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+
+.hero[data-spot="on"] .hero-spotlight {
+  opacity: 1;
+}
+
+/* Layers that sit above the atmosphere */
+.hero-inner,
+.hero-foot {
+  z-index: var(--z-raised);
+}
+
+/* ---- 3b. CTA buttons ------------------------------------------------------------------ */
+.hero-actions .button {
+  transition:
+    var(--transition-button),
+    box-shadow var(--dur-hover) var(--ease-standard);
+}
+
+.hero-actions .button svg {
+  transition: translate var(--dur-hover) var(--ease-standard);
+}
+
+.hero-actions .button:focus-visible {
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .hero-actions .button:hover {
+    box-shadow: 0 10px 30px -10px rgb(var(--rgb-accent) / .6);
+  }
+
+  .hero-actions .button:hover svg {
+    translate: 0 3px;
+  }
+
+  .hero-actions .button-outline:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 10px 30px -14px rgb(var(--rgb-accent) / .5);
+  }
+
+  .hero-actions .button-outline:hover svg {
+    translate: 3px -3px;
+  }
+}
+
+/* ---- 3c. Social links ------------------------------------------------------------------ */
+.hero-social a {
+  position: relative;
+}
+
+.hero-social a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: left center;
+  transition: scale var(--dur-hover) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .hero-social a:hover::after {
+    scale: 1 1;
+  }
+}
+
+.hero-social a:focus-visible::after {
+  scale: 1 1;
+}
+
+/* ---- 3d. Floating chips ------------------------------------------------------------------ */
+@keyframes chip-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+.float-chip {
+  transition:
+    scale var(--dur-hover) var(--ease-standard),
+    border-color var(--dur-hover) var(--ease-standard),
+    box-shadow var(--dur-hover) var(--ease-standard),
+    background-color var(--dur-hover) var(--ease-standard);
+}
+
+.chip-code {
+  animation: chip-float 7s ease-in-out infinite;
+}
+
+.chip-ai {
+  animation: chip-float 8.5s ease-in-out -3s infinite;
+}
+
+.hero:not(.hero--played) .float-chip {
+  animation:
+    intro-rise calc(var(--intro-dur, 700ms) * var(--intro-scale)) var(--ease-reveal) calc(var(--intro-delay, 0ms) * var(--intro-scale)) both,
+    chip-float 7s ease-in-out calc(1900ms * var(--intro-scale)) infinite;
+}
+
+.hero:not(.hero--played) .chip-ai {
+  animation-duration: calc(var(--intro-dur, 700ms) * var(--intro-scale)), 8.5s;
+}
+
+@media (hover: hover) {
+  .float-chip:hover {
+    scale: 1.045;
+    border-color: var(--color-accent);
+    background: rgb(var(--rgb-surface) / .98);
+    box-shadow: var(--shadow-chip), 0 0 0 1px rgb(var(--rgb-accent) / .35);
+  }
+
+  .float-chip:hover svg {
+    color: var(--color-primary-soft);
+  }
+}
+
+/* ---- Reduced motion: nothing moves ------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero [data-intro],
+  .hero .hero-word,
+  .hero .hero-name,
+  .hero .hero-name::after,
+  .hero-glow,
+  .hero-dust,
+  .hero-grid::before,
+  .float-chip {
+    animation: none !important;
+  }
+
+  .hero-spotlight {
+    display: none;
+  }
+}

@@ -1,0 +1,38 @@
+/* ==========================================================================
+   INNER-PAGE HERO
+   Responsive overrides: styles/responsive/{tablet,mobile}.css
+   ========================================================================== */
+
+.page-hero h1 {
+  font: 700 clamp(52px,6.5vw,82px)/.99 var(--font-display);
+  letter-spacing: -4px;
+  margin: 0;
+}
+
+.page-hero {
+  padding-top: 95px;
+  padding-bottom: 75px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.page-hero h1 {
+  font-size: clamp(46px,6vw,72px);
+  margin: var(--space-5) 0;
+  letter-spacing: -3px;
+}
+
+.page-hero h1 span {
+  color: var(--color-primary);
+}
+
+.page-hero>p {
+  max-width: 690px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-body);
+  line-height: 1.9;
+  margin: 0;
+}
+
+.page-hero .text-link {
+  margin-top: 26px;
+}

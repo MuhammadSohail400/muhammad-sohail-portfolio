@@ -1,0 +1,90 @@
+/* ==========================================================================
+   COLOR TOKENS
+   Source of truth: Stitch "Interaction States & UI Specification" palette
+   (tailwind-config in spec_interaction_states.html) plus the tones the
+   shipped UI already uses. Components must reference these tokens and never
+   hard-code a hex value, except for the decorative CSS-built project art.
+
+   Naming:  --color-<role>[-<variant>]
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Page & section backgrounds ------------------------------------- */
+  --color-bg: #080b12;            /* Stitch: background / surface            */
+  --color-bg-deep: #060910;       /* footer                                  */
+  --color-bg-section: #0b111d;    /* alternating "muted" sections            */
+  --color-bg-raised: #0b1220;     /* hero gradient end, mock browser window  */
+  --color-bg-field: #080e19;      /* form inputs                             */
+  --color-bg-lowest: #05070c;     /* Stitch: surface-container-lowest        */
+
+  /* ---- Surfaces (cards, panels, chips) -------------------------------- */
+  --color-surface: #101725;       /* Stitch: surface-container-low           */
+  --color-surface-2: #161f30;     /* Stitch: surface-container               */
+  --color-surface-3: #1d283d;     /* Stitch: surface-container-high          */
+  --color-surface-4: #26334d;     /* Stitch: surface-container-highest       */
+  --color-panel: #0d1523;         /* cards / panels used across the site     */
+  --color-panel-tint: #0c1728;    /* architecture nodes                      */
+  --color-panel-callout: #0e1929; /* case-study reflection block             */
+  --color-chip: #111b2b;          /* tag chips                               */
+  --color-icon-tile: #132b4d;     /* icon backgrounds                        */
+  --color-icon-tile-dim: #14243b; /* contact channel icon background         */
+  --color-marker: #102342;        /* timeline marker                         */
+
+  /* ---- Text ------------------------------------------------------------ */
+  --color-text-bright: #f8fafc;   /* brand mark                              */
+  --color-text: #f1f5f9;          /* Stitch: on-surface (16.8:1)             */
+  --color-text-strong: #e2e8f0;   /* card titles                             */
+  --color-text-display-tint: #e2efff; /* monogram / case-art symbol          */
+  --color-text-tint: #dbeafe;     /* Stitch: on-secondary-container          */
+  --color-text-secondary: #c3cfde;/* long-form body on dark panels           */
+  --color-text-muted: #94a3b8;    /* Stitch: on-surface-variant (6.8:1)      */
+  --color-text-subtle: #7287a2;   /* small mono meta labels (>= 4.9:1)       */
+  --color-text-dim: #6a7e99;      /* least prominent readable text (>= 4.5:1)*/
+  --color-text-faint: #4e6380;    /* DECORATIVE ONLY (numerals); hidden from AT */
+
+  /* ---- Brand / accent -------------------------------------------------- */
+  --color-accent: #3b82f6;        /* Stitch: accent / primary-container      */
+  --color-accent-hover: #60a5fa;  /* Stitch: secondary                       */
+  --color-primary: #93c5fd;       /* Stitch: primary (links, focus ring)     */
+  --color-primary-soft: #bfdbfe;  /* link hover                              */
+  --color-primary-vivid: #7eb5ff; /* monogram highlight                      */
+  --color-on-accent: #07101e;     /* text on accent buttons                  */
+
+  /* ---- Lines / borders -------------------------------------------------- */
+  --color-line: #1e293b;          /* Stitch: outline-variant                 */
+  --color-line-strong: #27364c;   /* chips, inputs                           */
+  --color-line-bright: #334155;   /* outline buttons                         */
+  --color-line-blue: #2a3e5b;     /* blue-tinted panel borders               */
+  --color-line-blue-strong: #2d4768; /* timeline, case art                   */
+  --color-line-cta: #1c3556;      /* CTA band                                */
+  --color-outline: #64748b;       /* Stitch: outline (non-text only)         */
+
+  /* ---- Status ----------------------------------------------------------- */
+  --color-success: #34d399;       /* Stitch: success                         */
+  --color-success-text: #a7f3d0;
+  --color-success-text-alt: #86efac;
+  --color-success-bg: #0b2a20;
+  --color-success-line: #14543d;
+  --color-success-line-soft: #245943;
+  --color-error: #fca5a5;         /* Stitch: error                           */
+
+  /* ---- Alpha helpers (rgb triplets, for rgb(var(--x) / a)) -------------- */
+  --rgb-bg: 8 11 18;
+  --rgb-surface: 16 23 37;
+  --rgb-accent: 59 130 246;
+  --rgb-primary: 147 197 253;
+  --rgb-success: 52 211 153;
+  --rgb-line: 30 41 59;
+
+  /* ---- Gradients (composite, reused) ----------------------------------- */
+  --gradient-hero:
+    radial-gradient(ellipse at 78% 42%, rgba(37, 99, 235, 0.12), transparent 37%),
+    linear-gradient(115deg, #080b12 0%, #0b1220 100%);
+  --gradient-cta: linear-gradient(110deg, #0e1d34, #101a2c 55%, #0b1422);
+  --gradient-panel-learning: linear-gradient(145deg, #101b2d, #0c1421);
+  --gradient-core:
+    radial-gradient(circle at 40% 35%, #1c355c 0, #101c32 42%, #0a101d 76%);
+  --gradient-grid-line: rgba(148, 163, 184, 0.045);
+}
