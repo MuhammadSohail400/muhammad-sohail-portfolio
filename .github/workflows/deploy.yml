@@ -1,3 +1,4 @@
+
 name: Deploy Portfolio to GitHub Pages
 
 on:
@@ -33,7 +34,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-            - name: Build portfolio
+      - name: Build portfolio
         run: npm run build
         env:
           GITHUB_PAGES: "true"
