@@ -1,11 +1,12 @@
 import Image from 'next/image';
+import { getPublicAssetPath } from '@/lib/assets';
 
 export default function ProjectPreview({ kind, compact = false }: { kind: 'msn' | 'asora' | 'jobs'; compact?: boolean }) {
   const src = kind === 'msn'
-    ? '/projects/msn-academy-lms.png'
+    ? getPublicAssetPath('/projects/msn-academy-lms.png')
     : kind === 'asora'
-      ? '/projects/asora-ecommerce.png'
-      : '/projects/university-job-board.png';
+      ? getPublicAssetPath('/projects/asora-ecommerce.png')
+      : getPublicAssetPath('/projects/university-job-board.png');
   const alt = kind === 'msn'
     ? 'MSN Academy LMS project screenshot'
     : kind === 'asora'

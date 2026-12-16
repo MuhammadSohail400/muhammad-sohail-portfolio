@@ -1,3 +1,5 @@
+import { getPublicAssetPath } from '@/lib/assets';
+
 /**
  * Verified credentials transcribed from certificate files supplied by
  * Muhammad Sohail. Keep the original files under public/certificates/.
@@ -41,7 +43,7 @@ export const certifications: Certification[] = [
     issuer: 'Saylor University',
     issuedOn: 'June 25, 2026',
     credentialId: '8750648388MS',
-    assetPath: '/certificates/introduction-modern-database-systems.png',
+    assetPath: getPublicAssetPath('/certificates/introduction-modern-database-systems.png'),
     assetType: 'image',
     category: 'Programming',
     tags: ['Database Management System (DBMS)'],
@@ -52,7 +54,7 @@ export const certifications: Certification[] = [
     issuer: 'Nexusberry Training and Solutions',
     issuedOn: 'August 12, 2026',
     credentialId: 'NB-CERT-20260812-ZPS88',
-    assetPath: '/certificates/mern-stack-completion.png',
+    assetPath: getPublicAssetPath('/certificates/mern-stack-completion.png'),
     assetType: 'image',
     category: 'Full-Stack Development',
     tags: ['MERN Stack', 'Full-Stack Development'],
@@ -64,7 +66,7 @@ export const certifications: Certification[] = [
     issuedOn: 'October 24, 2024',
     credentialId: 'FV5AS4GMK',
     credentialUrl: 'https://digiskills.pk/verify',
-    assetPath: '/certificates/digiskills-communication-soft-skills.pdf',
+    assetPath: getPublicAssetPath('/certificates/digiskills-communication-soft-skills.pdf'),
     assetType: 'pdf',
     category: 'Professional Development',
     tags: ['Communication', 'Soft Skills'],
@@ -76,7 +78,7 @@ export const certifications: Certification[] = [
     issuedOn: 'July 25, 2024',
     credentialId: 'R2K6U29MK',
     credentialUrl: 'https://digiskills.pk/verify',
-    assetPath: '/certificates/digiskills-graphic-design.pdf',
+    assetPath: getPublicAssetPath('/certificates/digiskills-graphic-design.pdf'),
     assetType: 'pdf',
     category: 'Professional Development',
     tags: ['Graphic Design', 'Visual Design'],
@@ -88,7 +90,7 @@ export const certifications: Certification[] = [
     issuedOn: 'October 24, 2024',
     credentialId: 'SXCF7HEMK',
     credentialUrl: 'https://digiskills.pk/verify',
-    assetPath: '/certificates/digiskills-digital-literacy.pdf',
+    assetPath: getPublicAssetPath('/certificates/digiskills-digital-literacy.pdf'),
     assetType: 'pdf',
     category: 'Professional Development',
     tags: ['Digital Literacy'],
