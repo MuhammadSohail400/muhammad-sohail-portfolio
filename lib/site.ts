@@ -22,9 +22,9 @@ export const projects = [
     live: 'https://asora-streetwear.netlify.app', github: 'https://github.com/MuhammadSohail400/shopsmart-ecommerce',
   },
   {
-    slug: 'university-job-board', number: '03', category: 'University Software Engineering Project', title: 'University Job Board',
+    slug: 'job-board', number: '03', category: 'University Software Engineering Project', title: 'Job Board',
     description: 'A complete job-board website built using Next.js as part of university Software Engineering coursework, connecting students and employers through structured listings.',
-    stack: ['Next.js'], live: '', github: '',
+    stack: ['Next.js','tailwindcss','javascript','html','prisma'], live: '', github: 'https://github.com/MuhammadSohail400/job-board-website',
   },
 ];
 
