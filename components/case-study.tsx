@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, CheckCircle2, CircleDashed } from 'lucide-react';
 import { projects, site } from '@/lib/site';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/reveal';
@@ -56,7 +57,8 @@ const caseData: Record<string, { overview: string; purpose: string; facts: [stri
 };
 
 export default function CaseStudy({slug}:{slug:string}) {
-  const project=projects.find(p=>p.slug===slug)!; const data=caseData[slug];
+  const project=projects.find(p=>p.slug===slug); const data=caseData[slug];
+  if (!project || !data) notFound();
   const index=projects.findIndex(p=>p.slug===slug); const previous=projects[(index+projects.length-1)%projects.length]; const next=projects[(index+1)%projects.length];
   const kind=slug==='msn-academy-lms'?'msn':slug==='asora-ecommerce'?'asora':'jobs';
   const projectJsonLd = {

@@ -1,7 +1,7 @@
 export const site = {
   name: 'Muhammad Sohail',
   // Set NEXT_PUBLIC_SITE_URL to the canonical production origin before deployment.
-  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || '',
+  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://muhammadsohail400.github.io/muhammad-sohail-portfolio',
   role: 'Junior AI Engineer | Full-Stack Developer',
   github: 'https://github.com/MuhammadSohail400',
   linkedin: 'https://www.linkedin.com/in/muhammad-sohail-a15a38248',
@@ -22,7 +22,7 @@ export const projects = [
     live: 'https://asora-streetwear.netlify.app', github: 'https://github.com/MuhammadSohail400/shopsmart-ecommerce',
   },
   {
-    slug: 'job-board', number: '03', category: 'University Software Engineering Project', title: 'Job Board',
+    slug: 'university-job-board', number: '03', category: 'University Software Engineering Project', title: 'Job Board',
     description: 'A complete job-board website built using Next.js as part of university Software Engineering coursework, connecting students and employers through structured listings.',
     stack: ['Next.js','tailwindcss','javascript','html','prisma'], live: '', github: 'https://github.com/MuhammadSohail400/job-board-website',
   },

@@ -2,7 +2,7 @@
 
 import { FormEvent, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, m } from 'motion/react';
-import { ArrowUpRight, Terminal as TerminalIcon } from 'lucide-react';
+import { Terminal as TerminalIcon } from 'lucide-react';
 import { projects, site } from '@/lib/site';
 import { handsOnSkills, learningSkills } from '@/lib/skills';
 

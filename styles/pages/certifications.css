@@ -163,7 +163,7 @@
   .credential-grid, .milestone-grid { grid-template-columns: 1fr; }
   .credential-empty { align-items: flex-start; flex-wrap: wrap; padding: 22px; gap: 15px; }
   .credential-empty-status { margin-left: 0; }
-  .credential-modal-backdrop { padding: 10px; align-items: end; }
+  .credential-modal-backdrop { padding: 10px; align-items: flex-end; }
   .credential-dialog { max-height: 92vh; padding: 17px; }
   .credential-dialog-head h2 { font-size: 19px; }
   .credential-viewer { height: 55vh; min-height: 210px; }
